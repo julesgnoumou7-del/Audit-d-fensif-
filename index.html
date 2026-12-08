@@ -220,12 +220,12 @@
 
     <!-- 2. Statistiques -->
     <section class="box">
-      <h2>📊 Mes Stats de Protecteur</h2>
+      <h2> Mes Stats de Protecteur</h2>
       <div class="stats-grid">
-        <div class="stat-card">🏪 Boutiques aidées<span class="stat-val" id="s-boutiques">3</span></div>
-        <div class="stat-card">🚫 Arnaques bloquées<span class="stat-val" id="s-arnaques">1</span></div>
-        <div class="stat-card">🧠 Mots d'arnaque appris<span class="stat-val" id="s-mots">16</span></div>
-        <div class="stat-card">⭐ Total points<span class="stat-val" id="s-points">20</span></div>
+        <div class="stat-card"> Boutiques aidées<span class="stat-val" id="s-boutiques">3</span></div>
+        <div class="stat-card"> Arnaques bloquées<span class="stat-val" id="s-arnaques">1</span></div>
+        <div class="stat-card"> Mots d'arnaque appris<span class="stat-val" id="s-mots">16</span></div>
+        <div class="stat-card"> Total points<span class="stat-val" id="s-points">20</span></div>
       </div>
       <div class="btn-row">
         <button type="button" onclick="addStat('boutiques', 5)">+1 Boutique</button>
@@ -270,7 +270,7 @@
 
     <!-- 5. Contact & partage -->
     <section class="box">
-      <h2 class="vert">🤝 Besoin d'un conseil ou d'une sensibilisation ?</h2>
+      <h2 class="vert"> Besoin d'un conseil ou d'une sensibilisation ?</h2>
       <p>Je t'aide à identifier les messages suspects, à sécuriser les réflexes de ta boutique et à former ton équipe aux bons gestes — <b>sans jamais te demander tes codes secrets</b>.</p>
       <p>WhatsApp Business : <b>+226 63 65 78 59</b> (Bobo-Dioulasso)</p>
       <div class="btn-row">
@@ -366,10 +366,10 @@
 
       if (trouves.length > 0) {
         box.className = 'result-box result-warn';
-        box.innerHTML = '<b>⚠️ Risque d\'arnaque détecté !</b><br>Indices repérés : <b>' + trouves.join(', ') + '</b>.<br>Ne partage aucun code, ne paie aucun frais et ne clique pas sur un lien douteux.';
+        box.innerHTML = '<b> Risque d\'arnaque détecté !</b><br>Indices repérés : <b>' + trouves.join(', ') + '</b>.<br>Ne partage aucun code, ne paie aucun frais et ne clique pas sur un lien douteux.';
       } else {
         box.className = 'result-box';
-        box.innerHTML = '<b>✅ Aucun mot-clé d\'arnaque évident détecté</b>, mais reste prudent : vérifie toujours l\'expéditeur officiel et ne communique jamais tes codes.';
+        box.innerHTML = '<b> Aucun mot-clé d\'arnaque évident détecté</b>, mais reste prudent : vérifie toujours l\'expéditeur officiel et ne communique jamais tes codes.';
       }
     }
 
@@ -393,16 +393,16 @@
 
       if (score >= 3 && pwd.length >= 8) {
         box.className = 'result-box';
-        box.innerHTML = '<b>🔒 Mot de passe solide</b> (8+ caractères avec variété de lettres, chiffres ou symboles).';
+        box.innerHTML = '<b> Mot de passe solide</b> (8+ caractères avec variété de lettres, chiffres ou symboles).';
       } else {
         box.className = 'result-box result-warn';
-        box.innerHTML = '<b>⚠️ Mot de passe trop faible</b> : utilise au moins <b>8 caractères</b> avec majuscules, minuscules, chiffres et un symbole (ex. : <code>Bobo2026!Fort</code>).';
+        box.innerHTML = '<b> Mot de passe trop faible</b> : utilise au moins <b>8 caractères</b> avec majuscules, minuscules, chiffres et un symbole (ex. : <code>Bobo2026!Fort</code>).';
       }
     }
 
     /* Partage de la page */
     function partagerAlerte() {
-      const texte = '⚠️ Protège-toi des arnaques (OTP, faux gains, faux liens) avec Jules - Protecteur de Bobo : ' + SITE_URL;
+      const texte = ' Protège-toi des arnaques (OTP, faux gains, faux liens) avec Jules - Protecteur de Bobo : ' + SITE_URL;
       if (navigator.share) {
         navigator.share({
           title: 'Jules - Protecteur de Bobo',
