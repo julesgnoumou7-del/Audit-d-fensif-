@@ -4,8 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jules - Protecteur de Bobo</title>
+
+  <!-- Icônes pour le navigateur et l'écran d'accueil -->
+  <link rel="icon" type="image/jpeg" href="ma-photo.jpg">
+  <link rel="apple-touch-icon" href="ma-photo.jpg">
+  <meta name="theme-color" content="#0f172a">
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: Arial, sans-serif;
       background: #0f172a;
@@ -15,7 +24,13 @@
       margin: 0;
       line-height: 1.5;
     }
-    .container { max-width: 620px; margin: 0 auto; }
+
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* En-tête et photo de profil */
     .avatar {
       width: 170px;
       height: 170px;
@@ -26,9 +41,26 @@
       border: 3px solid #22c55e;
       background: #1e293b;
     }
-    .nom { font-weight: bold; font-size: 1.35em; margin: 6px 0; }
-    h1 { color: #22c55e; margin: 8px 0; font-size: 1.7em; }
-    .meta { color: #cbd5e1; font-size: 0.92em; margin-bottom: 18px; }
+
+    .nom {
+      font-weight: bold;
+      font-size: 1.35em;
+      margin: 6px 0;
+    }
+
+    h1 {
+      color: #22c55e;
+      margin: 8px 0;
+      font-size: 1.7em;
+    }
+
+    .meta {
+      color: #cbd5e1;
+      font-size: 0.92em;
+      margin-bottom: 18px;
+    }
+
+    /* Cartes et titres */
     .box {
       background: #1e293b;
       border: 1px solid #334155;
@@ -37,22 +69,45 @@
       margin: 16px 0;
       text-align: left;
     }
-    .box h2 { margin-top: 0; text-align: center; font-size: 1.25em; }
-    .rouge { color: #f87171; }
-    .vert { color: #4ade80; }
+
+    .box h2 {
+      margin-top: 0;
+      text-align: center;
+      font-size: 1.25em;
+    }
+
+    .rouge {
+      color: #f87171;
+    }
+
+    .vert {
+      color: #4ade80;
+    }
+
+    /* Statistiques */
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-top: 12px;
     }
+
     .stat-card {
       background: #0f172a;
       border-radius: 12px;
       padding: 12px;
       text-align: center;
     }
-    .stat-val { font-size: 1.4em; font-weight: bold; color: #4ade80; display: block; }
+
+    .stat-val {
+      font-size: 1.4em;
+      font-weight: bold;
+      color: #4ade80;
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* Boutons et liens */
     .btn-row {
       display: flex;
       flex-wrap: wrap;
@@ -60,7 +115,14 @@
       justify-content: center;
       margin-top: 14px;
     }
-    button, .btn-link {
+
+    .photo-actions {
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    button,
+    .btn-link {
       background: #22c55e;
       color: #052e16;
       border: none;
@@ -72,14 +134,39 @@
       font-size: 0.92em;
       display: inline-block;
     }
+
     button.secondary {
       background: #334155;
       color: #f8fafc;
     }
-    .rule { margin: 10px 0; padding-bottom: 8px; border-bottom: 1px solid #334155; }
-    .rule:last-child { border-bottom: none; padding-bottom: 0; }
-    label { display: block; font-weight: bold; margin: 10px 0 6px; color: #e2e8f0; }
-    input, textarea {
+
+    /* Règles anti-arnaque */
+    .rule {
+      margin: 10px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .rule:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Formulaire et résultats */
+    .note-locale {
+      font-size: 0.9em;
+      color: #cbd5e1;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 12px 0 6px;
+      color: #e2e8f0;
+    }
+
+    input,
+    textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -89,7 +176,12 @@
       font-family: Arial, sans-serif;
       font-size: 0.95em;
     }
-    textarea { min-height: 85px; resize: vertical; }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
     .result-box {
       margin-top: 12px;
       padding: 12px;
@@ -99,24 +191,35 @@
       font-size: 0.92em;
       display: none;
     }
-    .result-warn { border-left-color: #f87171; }
-    .footer { color: #94a3b8; font-size: 0.85em; margin-top: 24px; }
+
+    .result-warn {
+      border-left-color: #f87171;
+    }
+
+    .footer {
+      color: #94a3b8;
+      font-size: 0.85em;
+      margin-top: 24px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- 1. Profil -->
     <img id="avatar-img" src="ma-photo.jpg" alt="GNOUMOU JULES" class="avatar">
     <input type="file" id="photo-input" accept="image/*" style="display:none">
-    <div class="btn-row" style="margin-top:8px;margin-bottom:10px;">
-      <button onclick="document.getElementById('photo-input').click()">📷 Changer la photo</button>
-      <button class="secondary" onclick="reinitialiserPhoto()">Réinitialiser</button>
+
+    <div class="btn-row photo-actions">
+      <button type="button" onclick="document.getElementById('photo-input').click()">📷 Changer la photo</button>
+      <button type="button" class="secondary" onclick="reinitialiserPhoto()">Réinitialiser</button>
     </div>
 
     <div class="nom">GNOUMOU JULES</div>
     <h1>🛡️ Jules - Protecteur de Bobo</h1>
     <div class="meta">Bobo-Dioulasso - Burkina Faso • Mis à jour le 07/11/2026</div>
 
-    <div class="box">
+    <!-- 2. Statistiques -->
+    <section class="box">
       <h2>📊 Mes Stats de Protecteur</h2>
       <div class="stats-grid">
         <div class="stat-card">🏪 Boutiques aidées<span class="stat-val" id="s-boutiques">3</span></div>
@@ -125,14 +228,15 @@
         <div class="stat-card">⭐ Total points<span class="stat-val" id="s-points">20</span></div>
       </div>
       <div class="btn-row">
-        <button onclick="addStat('boutiques', 5)">+1 Boutique</button>
-        <button onclick="addStat('arnaques', 10)">+1 Arnaque</button>
-        <button onclick="addStat('mots', 2)">+1 Mot appris</button>
-        <button class="secondary" onclick="resetStats()">Réinitialiser</button>
+        <button type="button" onclick="addStat('boutiques', 5)">+1 Boutique</button>
+        <button type="button" onclick="addStat('arnaques', 10)">+1 Arnaque</button>
+        <button type="button" onclick="addStat('mots', 2)">+1 Mot appris</button>
+        <button type="button" class="secondary" onclick="resetStats()">Réinitialiser</button>
       </div>
-    </div>
+    </section>
 
-    <div class="box">
+    <!-- 3. Règles essentielles -->
+    <section class="box">
       <h2 class="rouge">⚠️ Ne te fais plus arnaquer !</h2>
       <div class="rule"><b>1 -</b> Ne donne <b>JAMAIS</b> ton code OTP, même à Orange. Le code OTP c'est 6 chiffres par SMS, il change à chaque fois.</div>
       <div class="rule"><b>2 -</b> Si on te dit « Tu as gagné 10 000 000 F, envoie 1 au 320 » = <b>C'est FAUX !</b></div>
@@ -142,45 +246,54 @@
         • Mot de passe (Facebook, Gmail) = <b>8 caractères ou plus</b>, ex. : <code>Bobo2026!Fort</code><br>
         • Code PIN Orange Money = <b>4 chiffres, c'est normal</b>, ex. : <code>7391</code> (évite <code>1234</code> ou ta date de naissance)
       </div>
-    </div>
+    </section>
 
-    <div class="box">
+    <!-- 4. Outil de prévention -->
+    <section class="box">
       <h2 class="vert">🔍 Outil rapide de prévention</h2>
-      <p style="font-size:0.9em;color:#cbd5e1;">Tout se fait localement sur ton téléphone : <b>n'entre jamais ton vrai mot de passe ni ton vrai code PIN</b>.</p>
+      <p class="note-locale">Tout se fait localement sur ton téléphone : <b>n'entre jamais ton vrai mot de passe ni ton vrai code PIN</b>.</p>
 
       <label for="msg-suspect">Coller un SMS, message ou lien suspect à analyser :</label>
       <textarea id="msg-suspect" placeholder="Ex. : Félicitations vous avez gagné 5 000 000 F, envoyez votre code OTP..."></textarea>
       <div class="btn-row">
-        <button onclick="analyserMessage()">Analyser le message</button>
+        <button type="button" onclick="analyserMessage()">Analyser le message</button>
       </div>
       <div id="res-msg" class="result-box"></div>
 
       <label for="pwd-test">Tester la solidité d'un exemple de mot de passe (8+ caractères) :</label>
       <input type="text" id="pwd-test" placeholder="Ex. : Exemple2026!Securise">
       <div class="btn-row">
-        <button class="secondary" onclick="testerMotDePasse()">Vérifier la solidité</button>
+        <button type="button" class="secondary" onclick="testerMotDePasse()">Vérifier la solidité</button>
       </div>
       <div id="res-pwd" class="result-box"></div>
-    </div>
+    </section>
 
-    <div class="box">
+    <!-- 5. Contact & partage -->
+    <section class="box">
       <h2 class="vert">🤝 Besoin d'un conseil ou d'une sensibilisation ?</h2>
       <p>Je t'aide à identifier les messages suspects, à sécuriser les réflexes de ta boutique et à former ton équipe aux bons gestes — <b>sans jamais te demander tes codes secrets</b>.</p>
       <p>WhatsApp Business : <b>+226 63 65 78 59</b> (Bobo-Dioulasso)</p>
       <div class="btn-row">
         <a class="btn-link" href="https://wa.me/22663657859?text=Bonjour%20Jules%2C%20je%20souhaite%20un%20conseil%20sur%20la%20pr%C3%A9vention%20contre%20les%20arnaques." target="_blank" rel="noopener">Contacter sur WhatsApp</a>
-        <button class="secondary" onclick="partagerAlerte()">Partager la page</button>
+        <button type="button" class="secondary" onclick="partagerAlerte()">Partager la page</button>
       </div>
-    </div>
+    </section>
 
     <div class="footer">Outil créé avec Koudougou-Tool V25 — Par Jules</div>
   </div>
 
   <script>
     const PHOTO_KEY = 'juleshami_photo';
+    const STATS_KEY = 'juleshami_stats';
+    const SITE_URL = 'https://julesgnoumou7-del.github.io/Audit-d-fensif-/';
+
     const photoInput = document.getElementById('photo-input');
     const avatarImg = document.getElementById('avatar-img');
 
+    const defaults = { boutiques: 3, arnaques: 1, mots: 16, points: 20 };
+    let stats = JSON.parse(localStorage.getItem(STATS_KEY)) || { ...defaults };
+
+    /* Gestion de la photo de profil */
     function chargerPhotoSauvegardee() {
       const savedPhoto = localStorage.getItem(PHOTO_KEY);
       if (savedPhoto) {
@@ -211,9 +324,7 @@
       avatarImg.src = 'ma-photo.jpg';
     }
 
-    const defaults = { boutiques: 3, arnaques: 1, mots: 16, points: 20 };
-    let stats = JSON.parse(localStorage.getItem('juleshami_stats')) || { ...defaults };
-
+    /* Gestion des statistiques */
     function renderStats() {
       document.getElementById('s-boutiques').textContent = stats.boutiques;
       document.getElementById('s-arnaques').textContent = stats.arnaques;
@@ -224,16 +335,17 @@
     function addStat(key, pts) {
       stats[key] += 1;
       stats.points += pts;
-      localStorage.setItem('juleshami_stats', JSON.stringify(stats));
+      localStorage.setItem(STATS_KEY, JSON.stringify(stats));
       renderStats();
     }
 
     function resetStats() {
       stats = { ...defaults };
-      localStorage.removeItem('juleshami_stats');
+      localStorage.removeItem(STATS_KEY);
       renderStats();
     }
 
+    /* Analyse de message suspect */
     function analyserMessage() {
       const txt = document.getElementById('msg-suspect').value.trim().toLowerCase();
       const box = document.getElementById('res-msg');
@@ -245,7 +357,11 @@
         return;
       }
 
-      const pieges = ['otp', 'gagné', 'gagne', 'cadeau', 'gratuit', '320', 'pin', 'mot de passe', 'urgent', 'félicitations', 'loterie', 'http://', 'bit.ly', 'tinyurl'];
+      const pieges = [
+        'otp', 'gagné', 'gagne', 'cadeau', 'gratuit', '320',
+        'pin', 'mot de passe', 'urgent', 'félicitations', 'loterie',
+        'http://', 'bit.ly', 'tinyurl'
+      ];
       const trouves = pieges.filter(mot => txt.includes(mot));
 
       if (trouves.length > 0) {
@@ -257,6 +373,7 @@
       }
     }
 
+    /* Vérification d'un exemple de mot de passe */
     function testerMotDePasse() {
       const pwd = document.getElementById('pwd-test').value;
       const box = document.getElementById('res-pwd');
@@ -283,10 +400,15 @@
       }
     }
 
+    /* Partage de la page */
     function partagerAlerte() {
-      const texte = "⚠️ Protège-toi des arnaques (OTP, faux gains, faux liens) avec Jules - Protecteur de Bobo : https://juleshami.netlify.app/";
+      const texte = '⚠️ Protège-toi des arnaques (OTP, faux gains, faux liens) avec Jules - Protecteur de Bobo : ' + SITE_URL;
       if (navigator.share) {
-        navigator.share({ title: 'Jules - Protecteur de Bobo', text: texte, url: 'https://juleshami.netlify.app/' }).catch(() => {});
+        navigator.share({
+          title: 'Jules - Protecteur de Bobo',
+          text: texte,
+          url: SITE_URL
+        }).catch(() => {});
       } else {
         alert(texte);
       }
