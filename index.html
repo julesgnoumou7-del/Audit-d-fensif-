@@ -24,6 +24,7 @@
       display: block;
       margin: 0 auto 12px;
       border: 3px solid #22c55e;
+      background: #1e293b;
     }
     .nom { font-weight: bold; font-size: 1.35em; margin: 6px 0; }
     h1 { color: #22c55e; margin: 8px 0; font-size: 1.7em; }
@@ -104,8 +105,13 @@
 </head>
 <body>
   <div class="container">
-    <img src="ma-photo.jpg" alt="GNOUMOU JULES" class="avatar">
-   
+    <img id="avatar-img" src="ma-photo.jpg" alt="GNOUMOU JULES" class="avatar">
+    <input type="file" id="photo-input" accept="image/*" style="display:none">
+    <div class="btn-row" style="margin-top:8px;margin-bottom:10px;">
+      <button onclick="document.getElementById('photo-input').click()">📷 Changer la photo</button>
+      <button class="secondary" onclick="reinitialiserPhoto()">Réinitialiser</button>
+    </div>
+
     <div class="nom">GNOUMOU JULES</div>
     <h1>🛡️ Jules - Protecteur de Bobo</h1>
     <div class="meta">Bobo-Dioulasso - Burkina Faso • Mis à jour le 07/11/2026</div>
@@ -113,10 +119,10 @@
     <div class="box">
       <h2>📊 Mes Stats de Protecteur</h2>
       <div class="stats-grid">
-        <div class="stat-card">Boutiques aidées<span class="stat-val" id="s-boutiques">3</span></div>
-        <div class="stat-card"> Arnaques bloquées<span class="stat-val" id="s-arnaques">1</span></div>
-        <div class="stat-card"> Mots d'arnaque appris<span class="stat-val" id="s-mots">16</span></div>
-        <div class="stat-card"> Total points<span class="stat-val" id="s-points">20</span></div>
+        <div class="stat-card">🏪 Boutiques aidées<span class="stat-val" id="s-boutiques">3</span></div>
+        <div class="stat-card">🚫 Arnaques bloquées<span class="stat-val" id="s-arnaques">1</span></div>
+        <div class="stat-card">🧠 Mots d'arnaque appris<span class="stat-val" id="s-mots">16</span></div>
+        <div class="stat-card">⭐ Total points<span class="stat-val" id="s-points">20</span></div>
       </div>
       <div class="btn-row">
         <button onclick="addStat('boutiques', 5)">+1 Boutique</button>
@@ -171,6 +177,40 @@
   </div>
 
   <script>
+    const PHOTO_KEY = 'juleshami_photo';
+    const photoInput = document.getElementById('photo-input');
+    const avatarImg = document.getElementById('avatar-img');
+
+    function chargerPhotoSauvegardee() {
+      const savedPhoto = localStorage.getItem(PHOTO_KEY);
+      if (savedPhoto) {
+        avatarImg.src = savedPhoto;
+      }
+    }
+
+    photoInput.addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const dataUrl = event.target.result;
+        try {
+          localStorage.setItem(PHOTO_KEY, dataUrl);
+          avatarImg.src = dataUrl;
+        } catch (err) {
+          alert("L'image est un peu lourde pour le stockage local du navigateur. Essaie une photo plus légère.");
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function reinitialiserPhoto() {
+      localStorage.removeItem(PHOTO_KEY);
+      photoInput.value = '';
+      avatarImg.src = 'ma-photo.jpg';
+    }
+
     const defaults = { boutiques: 3, arnaques: 1, mots: 16, points: 20 };
     let stats = JSON.parse(localStorage.getItem('juleshami_stats')) || { ...defaults };
 
@@ -252,8 +292,8 @@
       }
     }
 
+    chargerPhotoSauvegardee();
     renderStats();
   </script>
 </body>
-                                                                                       </html>
-                                                                                       
+</html>
