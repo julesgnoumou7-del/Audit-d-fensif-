@@ -336,6 +336,32 @@
       margin-bottom: 4px;
     }
 
+    /* Exercice pratique */
+    .quiz-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .quiz-scenario {
+      color: var(--text-main);
+      font-size: 0.95em;
+      margin: 8px 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(17, 28, 51, 0.85);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88em;
+      display: none;
+    }
+
     .status-feedback {
       margin-top: 8px;
       font-size: 0.85em;
@@ -414,7 +440,7 @@
       <div class="rule"><strong>1. Code OTP :</strong> Ne communique <strong>jamais</strong> un code reçu par SMS (souvent 6 chiffres à usage unique), même si l'appelant prétend représenter un opérateur ou un support.</div>
       <div class="rule"><strong>2. Faux gains &amp; numéros courts :</strong> Les messages annonçant un gain important contre un envoi de code, un frais ou une réponse rapide sont des pièges classiques.</div>
       <div class="rule"><strong>3. Liens et urgences :</strong> Méfie-toi des messages qui poussent à cliquer « vite » sur un lien ou qui créent une fausse panique.</div>
-      <div class="rule"><strong>4. Domaines officiels :</strong> Vérifie l'adresse exacte du site avant d'entrer des informations (par exemple <code>orange.bf</code>) et méfie-toi des adresses déformées ou raccourcies.</div>
+      <div class="rule"><strong>4. Domaines officiels :</strong> Vérifie l'adresse exacte du site avant d'entrer des informations (par exemple <code>orange.bf</code>) et méfie-toi des adresses déformées, raccourcies ou piégées.</div>
       <div class="rule"><strong>5. Distinction importante :</strong><br>
         • Mot de passe de compte (messagerie, réseaux) : privilégie <strong>8 caractères ou plus</strong> combinant lettres, chiffres et caractères spéciaux (ex. : <code>Bobo2026!Fort</code>).<br>
         • Code PIN Mobile Money : souvent à <strong>4 chiffres</strong> (ex. : <code>7391</code>) — évite <code>1234</code>, <code>0000</code> ou une date de naissance.
@@ -454,8 +480,36 @@
       </div>
       <div id="res-pwd" class="result-box"></div>
     </section>
+        <!-- 5. Exercice pratique de reconnaissance d'arnaques -->
+    <section class="box">
+      <div class="box-header">
+        <h2>Exercice pratique : repérer le piège</h2>
+        <span class="tag-info" id="quiz-progress">Situation 1 / 4</span>
+      </div>
 
-    <!-- 5. Contact & partage -->
+      <p style="margin-top:0; color: var(--text-soft); font-size:0.92em;">
+        Entraîne-toi à évaluer des situations réalistes. Choisis la réaction la plus prudente puis passe à la situation suivante.
+      </p>
+
+      <div class="quiz-card">
+        <div id="quiz-title" style="font-weight:700; color:#6ee7b7; font-size:0.92em;">Situation 1</div>
+        <div id="quiz-text" class="quiz-scenario"></div>
+
+        <div class="btn-row btn-row-start">
+          <button type="button" onclick="repondreQuiz(true)">Signal suspect / Piège probable</button>
+          <button type="button" class="secondary" onclick="repondreQuiz(false)">Comportement normal / À vérifier calmement</button>
+        </div>
+
+        <div id="quiz-feedback" class="quiz-feedback"></div>
+
+        <div class="btn-row btn-row-start" style="margin-top:12px;">
+          <button type="button" class="secondary chip" onclick="situationSuivante()">Situation suivante</button>
+          <button type="button" class="secondary chip" onclick="recommencerQuiz()">Recommencer l'exercice</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact & partage -->
     <section class="box">
       <div class="box-header">
         <h2>Accompagnement &amp; sensibilisation</h2>
@@ -476,8 +530,7 @@
 
     <div class="footer">Outil créé avec Koudougou-Tool V25 • Par Jules Gnoumou</div>
   </div>
-
-  <script>
+    <script>
     const PHOTO_KEY = 'juleshami_photo';
     const STATS_KEY = 'juleshami_stats';
     const SITE_URL = window.location.href.startsWith('http')
@@ -548,7 +601,7 @@
       if (type === 'arnaque') {
         field.value = "Félicitations ! Votre numéro a gagné 5 000 000 FCFA. Envoyez votre code OTP reçu par SMS pour valider aujourd'hui.";
       } else if (type === 'lien') {
-        field.value = "Compte Orange Money à vérifier d'urgence avant blocage : http://bit.ly/verif-compte-bf";
+        field.value = "Mise à jour de sécurité urgente : http://orange-bf.connexion-securisee-2026.example.com/login";
       } else {
         field.value = "Bonjour Jules, la réunion de sensibilisation des commerçants est prévue demain à 9h à Bobo-Dioulasso.";
       }
@@ -562,7 +615,7 @@
       box.innerHTML = '';
     }
 
-    /* Extraction et analyse des liens */
+    /* Extraction et analyse anatomique des liens */
     function extraireLiens(texte) {
       const regexUrl = /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
       const trouves = texte.match(regexUrl) || [];
@@ -570,8 +623,61 @@
     }
 
     function extraireDomaine(url) {
-      const propre = url.replace(/^https?:\/\//i, '').replace(/^www\./i, '');
-      return propre.split('/')[0].split('?')[0].toLowerCase();
+      const sansProtocole = url.replace(/^https?:\/\//i, '').replace(/^www\./i, '');
+      const partieHote = sansProtocole.split('/')[0].split('?')[0].split('#')[0];
+      const apresArobase = partieHote.includes('@') ? partieHote.split('@').pop() : partieHote;
+      return apresArobase.toLowerCase();
+    }
+
+    function analyserUnLien(lien) {
+      const indices = [];
+      let pts = 0;
+      const domaine = extraireDomaine(lien);
+      const segmentsDomaine = domaine.split('.').filter(Boolean);
+      const raccourcisseurs = [
+        'bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly',
+        'rb.gy', 'cutt.ly', 'is.gd', 'tiny.cc', 'buff.ly'
+      ];
+
+      if (/^http:\/\//i.test(lien)) {
+        pts += 2;
+        indices.push('Lien non chiffré (HTTP au lieu de HTTPS) : ' + lien);
+      }
+      if (/https?:\/\/[^\s/]*@/i.test(lien)) {
+        pts += 4;
+        indices.push('Présence du symbole "@" dans l\'adresse (peut masquer le vrai domaine cible) : ' + domaine);
+      }
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(domaine)) {
+        pts += 4;
+        indices.push('Adresse IP numérique directe à la place d\'un nom de domaine : ' + domaine);
+      }
+      if (raccourcisseurs.some(r => domaine === r || domaine.endsWith('.' + r))) {
+        pts += 3;
+        indices.push('Lien raccourci masquant la destination finale : ' + domaine);
+      }
+      if (domaine.length > 34) {
+        pts += 2;
+        indices.push('Nom de domaine inhabituellement long (' + domaine.length + ' caractères) : ' + domaine);
+      }
+      const nbTirets = (domaine.match(/-/g) || []).length;
+      if (nbTirets >= 3) {
+        pts += 2;
+        indices.push('Nom de domaine contenant plusieurs tirets (' + nbTirets + ') : ' + domaine);
+      }
+      if (segmentsDomaine.length >= 4) {
+        pts += 2;
+        indices.push('Chaîne de sous-domaines complexe : ' + domaine);
+      }
+      if (/(orange|moov|coris|bank|banque|impot|dgi|whatsapp|facebook|google)/.test(domaine) && !/\.(bf|com|org|net)$/i.test(domaine)) {
+        pts += 2;
+        indices.push('Nom de service connu associé à une extension inhabituelle : ' + domaine);
+      }
+      if (/(orange-money|orange\.bf-|moov-money|secure-|login-|verify-|update-|support-)/i.test(domaine)) {
+        pts += 3;
+        indices.push('Motif lexical évoquant une fausse page de connexion ou d\'imitation : ' + domaine);
+      }
+
+      return { domaine, pts, indices };
     }
 
     /* Analyse complète message + liens */
@@ -589,9 +695,7 @@
       const lower = raw.toLowerCase();
       let scoreRisque = 0;
       const alertes = [];
-      const vigilances = [];
 
-      // 1. Demande de secrets / codes
       const motifsSecrets = [
         { regex: /\botp\b|code\s*(à\s*6\s*chiffres|sms|de\s*validation)/i, label: 'Demande de code OTP / validation par SMS', pts: 4 },
         { regex: /\bpin\b|code\s*secret|mot\s*de\s*passe/i, label: 'Référence à un code PIN, code secret ou mot de passe', pts: 3 }
@@ -603,7 +707,6 @@
         }
       });
 
-      // 2. Faux gains, cadeaux, urgences et menaces
       const motifsPiege = [
         { regex: /gagné|gagne|félicitations|loterie|jackpot|prix|cadeau|gratuit/i, label: 'Promesse de gain, cadeau ou gratuité suspecte', pts: 3 },
         { regex: /urgent|immédiatement|aujourd'hui\s*seulement|dernière\s*chance|clique\s*vite/i, label: 'Pression temporelle ou urgence artificielle', pts: 2 },
@@ -616,64 +719,43 @@
         }
       });
 
-      // 3. Inspection des liens présents
       const liens = extraireLiens(raw);
-      const raccourcisseurs = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'rb.gy', 'cutt.ly', 'is.gd', 'tiny.cc'];
+      const domainesAnalyses = [];
 
-      if (liens.length > 0) {
-        liens.forEach(lien => {
-          const domaine = extraireDomaine(lien);
-          if (/^http:\/\//i.test(lien)) {
-            scoreRisque += 2;
-            alertes.push('Lien non chiffré en HTTP : ' + lien);
-          }
-          if (/^\d{1,3}(\.\d{1,3}){3}/.test(domaine)) {
-            scoreRisque += 4;
-            alertes.push('Lien utilisant une adresse IP directe au lieu d\'un nom de domaine : ' + domaine);
-          }
-          if (raccourcisseurs.some(r => domaine === r || domaine.endsWith('.' + r))) {
-            scoreRisque += 3;
-            alertes.push('Lien raccourci masquant la destination réelle : ' + domaine);
-          }
-          if (/(orange|moov|coris|bank|banque|impot|dgi|whatsapp|facebook|google)/.test(domaine) && !/\.(bf|com|org|net)$/i.test(domaine)) {
-            scoreRisque += 2;
-            vigilances.push('Domaine mentionnant un service connu avec une extension inhabituelle : ' + domaine);
-          }
-          if (/(orange-money|orange\.bf-|moov-money|secure-|login-|verify-|update-)/i.test(domaine)) {
-            scoreRisque += 3;
-            alertes.push('Nom de domaine ressemblant à une imitation : ' + domaine);
-          }
-        });
-      }
+      liens.forEach(lien => {
+        const resLien = analyserUnLien(lien);
+        domainesAnalyses.push(resLien.domaine);
+        scoreRisque += resLien.pts;
+        resLien.indices.forEach(ind => alertes.push(ind));
+      });
 
-      // Rendu du verdict honnête
       if (scoreRisque >= 4) {
         box.className = 'result-box result-danger';
-        const liste = [...alertes, ...vigilances].map(x => '<li>' + x + '</li>').join('');
+        const liste = alertes.map(x => '<li>' + x + '</li>').join('');
         box.innerHTML =
           '<span class="verdict-title" style="color:#fca5a5;">Risque élevé détecté</span>' +
           'Plusieurs signaux d\'alerte sont présents dans ce contenu :' +
           '<ul>' + liste + '</ul>' +
           '<p style="margin:10px 0 0; font-size:0.88em; color:#cbd5e1;">Réflexe conseillé : ne partage aucun code, ne clique pas sur un lien douteux et vérifie via un canal officiel connu.</p>';
-      } else if (scoreRisque >= 1 || alertes.length > 0 || vigilances.length > 0) {
+      } else if (scoreRisque >= 1 || alertes.length > 0) {
         box.className = 'result-box result-warn';
-        const liste = [...alertes, ...vigilances].map(x => '<li>' + x + '</li>').join('');
+        const liste = alertes.map(x => '<li>' + x + '</li>').join('');
         box.innerHTML =
           '<span class="verdict-title" style="color:#fcd34d;">Vigilance requise</span>' +
-          'Des éléments méritent une vérification attentive avant de répondre ou de cliquer :' +
+          'Un ou plusieurs éléments méritent une vérification attentive avant toute action :' +
           '<ul>' + liste + '</ul>' +
-          '<p style="margin:10px 0 0; font-size:0.88em; color:#cbd5e1;">Conseil : confirme l\'identité de l\'expéditeur par un moyen indépendant.</p>';
+          '<p style="margin:10px 0 0; font-size:0.88em; color:#cbd5e1;">Conseil : confirme l\'expéditeur par un moyen indépendant.</p>';
       } else {
         box.className = 'result-box';
         const infoLien = liens.length > 0
-          ? '<li>' + liens.length + ' lien(s) détecté(s) sans motif d\'alerte évident dans nos règles locales (' + liens.map(extraireDomaine).join(', ') + ').</li>'
-          : '<li>Aucun lien ni mot-clé d\'arnaque évident repéré dans le texte.</li>';
+          ? '<li>' + liens.length + ' lien(s) repéré(s) sans règle d\'alerte déclenchée (' + domainesAnalyses.join(', ') + ').</li>'
+          : '<li>Aucun lien ni mot-clé d\'arnaque évident repéré dans ce texte.</li>';
         box.innerHTML =
           '<span class="verdict-title" style="color:#6ee7b7;">Aucun signal d\'alerte évident — Prudence recommandée</span>' +
-          'Ce message ne montre pas de signe manifeste d\'arnaque, mais aucune analyse automatique ne garantit une sécurité absolue :' +
+          'Aucun indice suspect manifeste n\'a été détecté, mais aucune analyse automatique ne garantit une sécurité absolue :' +
           '<ul>' +
           infoLien +
-          '<li>Vérifie toujours l\'expéditeur réel et ne communique jamais tes codes secrets.</li>' +
+          '<li>Vérifie toujours qui t\'écrit réellement et ne transmets jamais tes codes secrets.</li>' +
           '</ul>';
       }
     }
@@ -695,12 +777,11 @@
       const hasLower = /[a-z]/.test(pwd);
       const hasDigit = /[0-9]/.test(pwd);
       const hasSymbol = /[^A-Za-z0-9]/.test(pwd);
-
       const criteres = [hasLength, hasUpper, hasLower, hasDigit, hasSymbol].filter(Boolean).length;
 
       if (hasLength && criteres >= 4) {
         box.className = 'result-box';
-        box.innerHTML = '<span class="verdict-title" style="color:#6ee7b7;">Exemple robuste</span>Longueur de ' + pwd.length + ' caractères avec bonne variété de types de caractères.';
+        box.innerHTML = '<span class="verdict-title" style="color:#6ee7b7;">Exemple robuste</span>Longueur de ' + pwd.length + ' caractères avec bonne variété de caractères.';
       } else if (hasLength && criteres >= 3) {
         box.className = 'result-box result-warn';
         box.innerHTML = '<span class="verdict-title" style="color:#fcd34d;">Robustesse moyenne</span>8 caractères ou plus, mais ajouter une majuscule, un chiffre ou un symbole renforcerait l\'exemple.';
@@ -708,6 +789,75 @@
         box.className = 'result-box result-danger';
         box.innerHTML = '<span class="verdict-title" style="color:#fca5a5;">Exemple trop faible</span>Utilise au moins <strong>8 caractères</strong> avec majuscules, minuscules, chiffres et symbole (ex. : <code>Bobo2026!Fort</code>).';
       }
+    }
+
+    /* Exercice pratique : 4 situations */
+    const situationsQuiz = [
+      {
+        texte: "Un appelant se dit du service technique et te demande de lui lire le code à 6 chiffres reçu par SMS pour « débloquer » ton compte.",
+        piege: true,
+        explication: "Piège classique : un code OTP (à usage unique) ne doit jamais être communiqué à quiconque, même à un prétendu support."
+      },
+      {
+        texte: "Tu reçois un SMS avec un lien raccourci et un long sous-domaine imitant un opérateur pour « réclamer un cadeau gratuit avant ce soir ».",
+        piege: true,
+        explication: "Signaux suspects : promesse de cadeau gratuit, urgence temporelle et adresse web trompeuse."
+      },
+      {
+        texte: "Un collègue de travail t'envoie un message habituel pour confirmer l'heure d'une rencontre prévue, sans lien douteux ni demande de code.",
+        piege: false,
+        explication: "Aucun signal d'arnaque évident dans le message, tout en gardant le réflexe de vérifier l'expéditeur en cas de demande inhabituelle."
+      },
+      {
+        texte: "Un message t'invite à cliquer sur une adresse IP chiffrée/non chiffrée pour régler des « frais de dossier » afin de recevoir un gain.",
+        piege: true,
+        explication: "Double alerte : demande de paiement/frais liée à un gain et lien utilisant une adresse IP au lieu d'un domaine officiel."
+      }
+    ];
+
+    let indexQuiz = 0;
+    let reponduActuel = false;
+
+    function afficherSituation() {
+      const s = situationsQuiz[indexQuiz];
+      document.getElementById('quiz-progress').textContent = 'Situation ' + (indexQuiz + 1) + ' / ' + situationsQuiz.length;
+      document.getElementById('quiz-title').textContent = 'Situation ' + (indexQuiz + 1);
+      document.getElementById('quiz-text').textContent = s.texte;
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'none';
+      fb.innerHTML = '';
+      reponduActuel = false;
+    }
+
+    function repondreQuiz(choixPiege) {
+      const s = situationsQuiz[indexQuiz];
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+
+      const juste = choixPiege === s.piege;
+      if (juste) {
+        fb.style.background = 'rgba(16, 185, 129, 0.14)';
+        fb.style.border = '1px solid rgba(16, 185, 129, 0.35)';
+        fb.innerHTML = '<strong style="color:#6ee7b7;">Bonne analyse :</strong> ' + s.explication;
+        if (!reponduActuel) {
+          addStat('mots', 1);
+        }
+      } else {
+        fb.style.background = 'rgba(245, 158, 11, 0.14)';
+        fb.style.border = '1px solid rgba(245, 158, 11, 0.35)';
+        fb.innerHTML = '<strong style="color:#fcd34d;">À revoir :</strong> ' + s.explication;
+      }
+      reponduActuel = true;
+    }
+
+    function situationSuivante() {
+      indexQuiz = (indexQuiz + 1) % situationsQuiz.length;
+      afficherSituation();
+    }
+
+    function recommencerQuiz() {
+      indexQuiz = 0;
+      afficherSituation();
     }
 
     /* Partage de la page */
@@ -734,6 +884,7 @@
 
     chargerPhotoSauvegardee();
     renderStats();
+    afficherSituation();
   </script>
 </body>
 </html>
